@@ -44,3 +44,16 @@ REYRA Inventory is a responsive React and TypeScript application styled with Tai
 - Supabase client and SQL schema assets
 - Capacitor for Android packaging
 - Electron for Windows desktop packaging
+
+## Local development and sales regression checks
+
+Use Node.js **24 LTS**. Install the project dependencies and start the app:
+
+```sh
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Use a fresh browser profile and synthetic records when testing. The current browser-local data store is not a shared, multi-user inventory system. Do not send real customer records to the AI assistant from a demo.
+
+Run the sales-stock checks with `npm test`. They run without external services or credentials and use a synthetic storage fixture. They verify that repeated lines cannot oversell a SKU, rejected orders do not change stock or movements, and accepted orders reconcile stock, movements, and invoice totals. Windows/Android packaging and the Gemini integration are not covered by this suite.

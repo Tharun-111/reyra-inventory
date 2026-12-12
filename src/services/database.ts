@@ -1,4 +1,4 @@
-import {
+import type {
   BusinessSettings,
   Currency,
   Customer,
@@ -1275,30 +1275,39 @@ class ERPDatabase {
       return { success: false, error: 'At least one item must be added to the order.' };
     }
 
-    // Pre-flight check inventory
+    // Validate the complete order before deducting any stock. Multiple lines
+    // can refer to the same SKU (for example, with different discounts).
+    const requestedByStockItem = new Map<string, number>();
     for (const item of data.items) {
       const prod = products.find(p => p.id === item.product_id);
       if (!prod) {
         return { success: false, error: `Product not found for item ${item.product_id}` };
       }
-      if (item.variant_id && prod.variants) {
-        const variant = prod.variants.find(v => v.id === item.variant_id);
-        if (!variant) {
-          return { success: false, error: `Variant not found for product ${prod.name}` };
-        }
-        if (!settings.allow_negative_stock && variant.units < item.quantity) {
-          return {
-            success: false,
-            error: `Insufficient stock for "${prod.name} (${variant.variant_name})". Available: ${variant.units}, Requested: ${item.quantity}.`,
-          };
-        }
-      } else {
-        if (!settings.allow_negative_stock && prod.units < item.quantity) {
-          return {
-            success: false,
-            error: `Insufficient stock for "${prod.name}". Available: ${prod.units}, Requested: ${item.quantity}.`,
-          };
-        }
+      if (!Number.isSafeInteger(item.quantity) || item.quantity < 1) {
+        return { success: false, error: `Quantity for "${prod.name}" must be a positive whole number.` };
+      }
+
+      const variant = item.variant_id ? prod.variants?.find(v => v.id === item.variant_id) : undefined;
+      if (item.variant_id && !variant) {
+        return { success: false, error: `Variant not found for product ${prod.name}` };
+      }
+      if (!variant && prod.variants?.length) {
+        return { success: false, error: `Select a variant for "${prod.name}".` };
+      }
+
+      const stockKey = JSON.stringify([prod.id, variant?.id ?? null]);
+      const requested = (requestedByStockItem.get(stockKey) ?? 0) + item.quantity;
+      if (!Number.isSafeInteger(requested)) {
+        return { success: false, error: `Total quantity for "${prod.name}" is too large.` };
+      }
+      requestedByStockItem.set(stockKey, requested);
+      const available = variant?.units ?? prod.units;
+      const label = variant ? `${prod.name} (${variant.variant_name})` : prod.name;
+      if (!settings.allow_negative_stock && requested > available) {
+        return {
+          success: false,
+          error: `Insufficient stock for "${label}". Available: ${available}, Requested: ${requested} across order lines.`,
+        };
       }
     }
 
