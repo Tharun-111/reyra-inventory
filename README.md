@@ -44,3 +44,8 @@ REYRA Inventory is a responsive React and TypeScript application styled with Tai
 - Supabase client and SQL schema assets
 - Capacitor for Android packaging
 - Electron for Windows desktop packaging
+
+
+## Browser-local portfolio sandbox
+
+The `portfolio-demo` branch keeps the working inventory workflow and local browser persistence. Seed records are fictional, and external AI is disabled; never enter real company or personal data. The GitHub Pages workflow publishes the static build. This is not a secure multi-user production server.
