@@ -43,7 +43,7 @@ const LOGO_PRESETS = [
     name: 'Default Luxury Reyra Emblem',
     description: 'Gold Architectural R on Deep Emerald',
     url: '',
-    preview: '/assets/reyra_logo.jpg',
+    preview: import.meta.env.BASE_URL + 'assets/reyra_logo.jpg',
   },
   {
     id: 'sapphire-orbit',

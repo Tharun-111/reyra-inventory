@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: '/reyra-inventory/',
     plugins: [
       react(),
       tailwindcss(),
@@ -20,30 +21,30 @@ export default defineConfig(() => {
           'assets/reyra_logo.jpg',
         ],
         manifest: {
-          id: '/',
+          id: '/reyra-inventory/',
           name: 'REYRA Inventory',
           short_name: 'REYRA',
           description: 'A professional lightweight offline inventory, sales, purchase, and invoice management application.',
           theme_color: '#072e22',
           background_color: '#072e22',
           display: 'standalone',
-          start_url: '/',
-          scope: '/',
+          start_url: '/reyra-inventory/',
+          scope: '/reyra-inventory/',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: '/reyra-inventory/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: '/reyra-inventory/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: '/reyra-inventory/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

@@ -39,7 +39,6 @@ import { AddOrderModal } from './features/sales/AddOrderModal';
 import { ProductBarcodeModal } from './features/products/ProductBarcodeModal';
 import { GlobalSearchBar } from './components/search/GlobalSearchBar';
 import { GlobalSearchModal } from './components/search/GlobalSearchModal';
-import { GeminiChatbotModal } from './components/ai/GeminiChatbotModal';
 import { ReyraLogo } from './components/brand/ReyraLogo';
 import { PWAInstallButton } from './components/common/PWAInstallButton';
 import { OfflineIndicator } from './components/common/OfflineIndicator';
@@ -70,8 +69,6 @@ function MainApp() {
 
   // Global Modals State
   const [isGlobalSearchOpen, setIsGlobalSearchOpen] = useState(false);
-  const [isAiChatOpen, setIsAiChatOpen] = useState(false);
-  const [aiChatInitialQuery, setAiChatInitialQuery] = useState<string | undefined>(undefined);
   const [isBarcodeScannerOpen, setIsBarcodeScannerOpen] = useState(false);
   const [isQuickOrderOpen, setIsQuickOrderOpen] = useState(false);
   const [hardwareScannedToast, setHardwareScannedToast] = useState<string | null>(null);
@@ -135,8 +132,7 @@ function MainApp() {
   };
 
   const handleOpenAiAssistant = (initialQuery?: string) => {
-    setAiChatInitialQuery(initialQuery);
-    setIsAiChatOpen(true);
+    window.alert('The portfolio demo does not send inventory data to external AI services.');
   };
 
   const navItems = [
@@ -247,7 +243,7 @@ function MainApp() {
               id="btn-header-gemini-ai"
               onClick={() => handleOpenAiAssistant()}
               className="px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
-              title="Open Multi-Turn Gemini ERP AI Assistant"
+              title="External AI disabled in portfolio demo"
             >
               <Sparkles className="w-3.5 h-3.5 animate-pulse" />
               <span className="hidden sm:inline">AI Assistant</span>
@@ -449,14 +445,7 @@ function MainApp() {
         onOpenAiAssistant={handleOpenAiAssistant}
       />
 
-      {/* Gemini Multi-turn Chatbot Modal */}
-      <GeminiChatbotModal
-        isOpen={isAiChatOpen}
-        onClose={() => setIsAiChatOpen(false)}
-        initialQuery={aiChatInitialQuery}
-      />
-
-      {/* Global Barcode Scanner Modal */}
+{/* Global Barcode Scanner Modal */}
       <BarcodeScannerModal
         isOpen={isBarcodeScannerOpen}
         onClose={() => setIsBarcodeScannerOpen(false)}
@@ -498,6 +487,7 @@ export default function App() {
     <ThemeProvider>
       <SettingsProvider>
         <AuthProvider>
+          <div role="note" className="bg-emerald-950 text-white text-center py-2 px-3 text-xs font-medium">Portfolio sandbox · fictional inventory · local browser data only · external AI disabled</div>
           <MainApp />
         </AuthProvider>
       </SettingsProvider>

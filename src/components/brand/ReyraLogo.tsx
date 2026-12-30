@@ -30,7 +30,7 @@ export const ReyraLogo: React.FC<ReyraLogoProps> = ({
 
   const activeLogo = src !== undefined ? src : configuredLogo;
   const isDefaultLogo = !activeLogo || activeLogo === '/assets/reyra_logo.jpg';
-  const displaySrc = activeLogo || '/assets/reyra_logo.jpg';
+  const displaySrc = isDefaultLogo ? import.meta.env.BASE_URL + 'assets/reyra_logo.jpg' : activeLogo;
 
   // Reset error state when logo source changes
   useEffect(() => {
